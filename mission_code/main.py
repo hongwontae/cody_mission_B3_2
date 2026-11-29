@@ -6,6 +6,8 @@ import argparse
 import subprocess
 import requests
 
+TEST_OI = "Hong";
+
 
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
 DEFAULT_TEMPERATURE = 0.2
