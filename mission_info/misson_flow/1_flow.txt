@@ -1,0 +1,39 @@
+1. if __name__ == "__main__":
+    sys.exit(main())
+    1-1. 직접 실행한 모듈의 __name__ 변수에 "__main__"이 출력됩니다.
+    1-2. 만약 1 코드의 파일 이름이 student.py이고 python student.py를 하면 __name__ 변수에 __main__이 존재합니다.
+    1-3. sys.exit(main())
+        => main이 호출되고 그 반환값이 sys.exit 함수 인자로 전달됩니다.
+        => sys.exit는 프로그램 종료를 요청하고, 종료 상태 코드를 전달하는 함수입니다.
+        => 내부적으로 SystemExit 예외를 발생시키며, 예외가 처리되지 않으면 프로그램이 종료됩니다.
+        => main 함수는 API_KEY가 없을 떄 return 1, AI 응답 생성과 검증을 성공하면 return 0을 실행합니다.
+
+        종료 코드	         의미
+        0	               정상 종료
+        1	               일반적인 오류 종료
+        그 외 0이 아닌 값	  오류 또는 비정상 상태
+
+
+2. main 함수_1
+    2-1. args = parse_args()
+        => parser = argparse.ArgumentParser()
+        => 명령어 생성 객체 생성
+        => parser.add_argument()에서 첫 번쨰 인자가 --로 시작하는 문자열이 아니라면 반드시 전달해야 하는 인자입니다.
+        => mode는 --가 없고 choice가 commit, pr 둘 중 하나라 둘 중에 하나를 입력받아야 합니다.
+        => --base는 옵션
+        => --model은 옵션 / default로 "gemini-3.1-flash-lite"
+        => --temperature는 옵션 / default로 0.2
+        => --max-tokens는 옵션 / default 존재
+        => --safe-mode" 옵션 / action="store_true" -> 별도의 값을 받지 않고 옵션 자체가 입력되었다면 True
+        => -- 옵션인데 default 값도 없다면 None이 저장됩니다.
+        => args = parser.parse_args() -> 명령어 객체 생성
+        => if문 검증
+        => 명령줄 인자가 들어올 떄 temperature나 max_token를 일차원적으로 검증합니다.
+        => 그리고 모델명도 검증합니다.
+    2-2. api_key = os.getenv("G_OPEN_API_KEY")
+        => api 키 불러오기 / 없으면 None
+    2-3.  if not api_key:
+        => 만약 키가 없다면 return 1;
+        => 그리고 메시지를 표준 오류 통로로 출력합니다.
+        => print의 file = sys.stderr은 출력할 내용이 아니라 출력할 목적지를 지정하는 것입니다.
+        

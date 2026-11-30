@@ -1,0 +1,34 @@
+1. main 함수_2 / get_git_status
+    1-1. status = get_git_status()
+        => Python 프로그램에서 Git 명령어를 실행하고, 
+            그 명령어의 실행 결과 중 표준 출력(stdout)을 문자열로 반환하는 함수입니다.
+    1-2. subprocess.run(["git", "status", "--short"])
+        => subprocess는 python 프로그램에서 외부 프로그램을 실행할 수 있도록 제공하는 표준 라이브러리
+        => git status --short 
+        => git이라는 외부 프로그램 실행
+        => subprocess.run()은 외부 프로그램의 실행이 종료될 떄까지 기다린 후에 실행 결과 반환합니다.
+    1-3. capture_output=True
+        => 외부 프로그램의 표준 출력(stdout)과 표준 오류(stderr)를 Python에서 수집하겠다는 의미
+        => 즉, git의 출력 내용을 python 코드에서 직접 다룹니다.
+    1-4. text=True
+        => 수집한 표준 출력과 표준 오류를 문자열(str)로 처리하겠다는 의미입니다.
+        => 본적으로 subprocess.run()이 수집한 출력은 바이트 데이터(bytes)입니다.
+    1-5. ecoding="utf-8"
+        => Git으로부터 받은 바이트 데이터를 UTF-8 인코딩 규칙에 따라 문자열로 변환하겠다는 의미입니다.
+    1-6. errors="replace"
+        => 바이트 데이터를 UTF-8 문자열로 변환하는 과정에서 해석할 수 없는 바이트가 존재할 경우, 
+            해당 부분을 대체 문자로 바꾸겠다는 의미입니다.
+        => 즉, 일부 문자를 정상적으로 해석하지 못하더라도 프로그램이 계속 실행될 수 있도록 작성한 것입니다.
+    1-7. check=True
+        => 외부 프로그램의 종료 코드를 검사하고, 종료 코드가 0이 아니라면 예외를 발생시키겠다는 의미입니다.
+        => subprocess.CalledProcessError 예외가 발생할 수 있습니다.
+    1-8. timeout=10
+        => 외부 프로그램의 실행을 최대 10초 동안 기다리겠다는 의미입니다.
+        => Git 명령어가 제한 시간 내에 종료되지 않으면 자식 프로세스를 종료하고
+             subprocess.TimeoutExpired 예외를 발생시킵니다.
+    1-9. subprocess.run(...) 반환값
+        => CompletedProcess 클래스의 객체를 반환합니다.
+    1-10. return result.stdout
+        => CompletedProcess 객체 전체를 반환하는 것이 아니라, 
+            해당 객체의 stdout 속성에 저장된 문자열만 반환하는 것입니다.
+        => 즉, status의 자료형은 객체가 아닌 str입니다.

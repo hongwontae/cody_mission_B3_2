@@ -91,7 +91,7 @@ PR_PROMPT = """
 - 테스트 방법
 """
 
-
+# 해석 완료
 def parse_args():
     parser = argparse.ArgumentParser(
         description="AI Git 커밋 메시지 및 PR 설명 생성 도우미"
@@ -153,7 +153,7 @@ def parse_args():
 
     return args
 
-
+# 해석 완료
 def get_git_status():
     result = subprocess.run(
         ["git", "status", "--short"],
@@ -167,7 +167,9 @@ def get_git_status():
 
     return result.stdout
 
-
+# 해석 완료
+# mode는 commit or pr
+# base는 branch, default는 main
 def get_git_diff(mode, base):
     if mode == "commit":
         command = ["git", "diff", "--cached"]
@@ -193,7 +195,7 @@ def get_git_diff(mode, base):
 
     return result.stdout
 
-
+# 해석 완료
 def apply_safe_mode(diff):
     lines = diff.splitlines()
 
@@ -209,14 +211,14 @@ def apply_safe_mode(diff):
 
     return diff
 
-
+# 해석 완료
 def get_system_prompt(mode):
     if mode == "commit":
         return COMMIT_PROMPT
 
     return PR_PROMPT
 
-
+# 해석 완료
 def call_ai(
     api_key,
     system_prompt,
@@ -413,7 +415,7 @@ def main():
         print(
             "API Key가 설정되지 않았습니다.",
             file=sys.stderr
-        )
+        )   
         return 1
 
     try:
@@ -435,15 +437,18 @@ def main():
                 file=sys.stderr
             )
 
+        # diff에 git diff한 문자열 저장
         diff = get_git_diff(
             args.mode,
             args.base
         )
 
+        # diff 존재 여부 확인
         if not diff.strip():
             print("분석할 변경 사항이 없습니다.")
             return 0
 
+        # diff 정보 출력
         print(
             f"[INFO] Git diff 수집 완료: "
             f"{len(diff.splitlines())}줄",

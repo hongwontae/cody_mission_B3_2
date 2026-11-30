@@ -1,0 +1,101 @@
+1. main 함수_9 / def call ai(){}
+    1-1. 함수 매개변수
+        => API_KEY, system_prompt, diff, model, temperture(생성 결과의 무작위성 조절), max_tokens
+        => 앞의 세 매개변수는 반드시 전달 / 뒤의 세 매개변수는 기본값 존재하여 생략 가능
+    1-2. url 구성
+        => f-string를 통해 --model 옵션에 의한 url 설정 가능합니다.
+    1-3. HTTP 요청 헤더 구성
+        => x-goog-api-key : API_KEY
+            -> Google API 서버에 API Key를 전달하여 요청을 인증하기 위한 헤더입니다.
+        => "Content-Type": "application/json"
+            -> 서버에 전달하는 HTTP 요청 본문이 JSON 형식이라는 것을 알려주는 헤더입니다.
+    
+    1-4. HTTP 요청 본문 구성
+        => AI에게 무엇을 전달할지 결정하는 부분입니다. / 크게 세 가지로 구분됩니다.
+        => systemInstruction : 지시사항
+        => contents : 분석대상
+        => generationConfig : 생성 설정
+            ->  "temperature": temperature
+            -> maxOutputTokens:  max_tokens
+        => Google Gemini API에서 요구하는 요청 형식에 맞춰 작성한 것입니다.
+        => Gemini 공식 문서에서 GenerateContentRequest의 주요 필드
+            필드	             자료형	                     필수 여부
+            contents	        Content 배열	            필수
+            systemInstruction	Content 객체	            선택
+            generationConfig	GenerationConfig 객체	    선택
+            tools	            Tool 배열	                선택
+            safetySettings	    SafetySetting 배열	        선택
+        => contents key는 여러 메시지를 포함하기 위해 리스트를 value로 받습니다.
+        => 각 value는 객체이고 role과 parts가 필요합니다.
+        => role은 해당 메시지를 누가 작성했는지 구분하기 위한 필드
+        => parts는 하나의 메시지에 여러 데이터를 포함하기 위해 객체로 받습니다.
+    
+    1-5. 실제 HTTP 요청
+        => 준비한 정보를 이용해서 HTTP POST 요청을 보내는 코드입니다.
+        => url : 요청을 보낼 주소
+        => headers=headers : HTTP 요청 헤더
+        => json=body : Python 객체를 JSON으로 직렬화하여 요청 본문에 포함
+        => timeout=(5, 30) : 연결 및 읽기 대기 시간 제한
+            -> 5는 연결 타임아웃, 30은 읽기 타임아웃
+        => 요청이 완료되면 Response 클래스의 객체를 반환합니다.
+    
+    1-6. response.raise_for_status()
+        => HTTP 상태 코드를 검사하여 4xx 또는 5xx 오류 응답이면 HTTPError 예외를 발생시키는 메서드입니다.
+        => 예외가 발생하면 main의 except문으로 이동합니다.
+    
+    1-7. data = response.json()
+        => 서버가 반환한 JSON 형식의 응답 본문을 Python 객체로 변환하는 코드입니다.
+    
+    1-8. candidate = data["candidates"][0]
+        => candidates는 AI가 생성한 응답 후보들을 담고 있는 리스트입니다.
+        => 그중 첫 번째 요소를 가져오는 코드입니다.
+        => 요청을 보낼 떄 generationConfig에서 candidateCount를 지정하면 여러 응답 후보 개수를 지정할 수 있습니다.
+            -> 만약 생략한다면 1입니다.
+        => 가져온 형태는 아래와 같습니다.
+            {"content": {
+                "parts": [
+                    {"text": "feat: 로그인 기능 추가"}
+                ],
+                "role": "model"
+            },
+            "finishReason": "STOP",
+            "index": 0}
+    
+    1-9. if candidate.get("finishReason") != "STOP":
+        => get은 키가 존재하지 않는다면 None를 반환합니다.
+        => finishReason은AI가 텍스트 생성을 종료한 이유를 나타내는 응답 필드입니다.
+        finishReason	의미
+        STOP	        정상적인 생성 종료
+        MAX_TOKENS	    최대 출력 토큰 제한에 도달
+        SAFETY	        안전 정책으로 인해 생성 중단
+        => STOP이 아니라면 예외를 일으킵니다.
+    
+    1-10. parts = candidate["content"]["parts"]
+        => 응답 자체를 가져오는 코드입니다.
+    
+    1-11. text = "".join(...)
+        => for part in parts
+        => 리스트인 parts의 요소를 하나씩 가져오는 반복문입니다.
+        => if "text" in part
+        => in 연산자를 통해 text라는 키가 존재하는지 검사합니다.
+        => and not part.get("thought", False)
+        => part에 thought이 존재하면 True 그렇지 않으면 False
+        => 즉, text 키가 존재, thought 값이 True여야 True
+        => 합치고 양쪽 공백 문자 제거
+    
+    1-12. 만약 text가 없다면 예외 발생
+
+    1-13. usage = data.get("usageMetadata", {})
+        => Gemini API의 응답에는 토큰 사용량 정보가 포함될 수 있습니다.
+        => data = {
+            "candidates": [...],
+            "usageMetadata": {
+            "promptTokenCount": 500,
+            "candidatesTokenCount": 15,
+            "totalTokenCount": 515}}
+        => usageMetadata 키가 존재하면 해당 딕셔너리를 가져오고, 존재하지 않으면 빈 딕셔너리 {}를 반환합니다.
+        => 토큰 사용량 정보가 없더라도 커밋 메시지나 PR 설명을 생성하는 
+            핵심 기능에는 문제가 없으므로 예외를 발생시키지 않는 방식으로 구현합니다.
+    
+    1-14. return text, usage
+        => 튜플 형식으로 AI 분석 문자열과 메타데이터 반환합니다.

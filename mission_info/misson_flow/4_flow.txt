@@ -1,0 +1,24 @@
+1. main 함수_5 
+    1-1. if not diff.strip():
+        => 만약 diff가 없다면 print 후 종료 코드 1로 실패했다는 정보를 전달합니다.
+        => 셸에서 종료 코드를 확인할 수 있습니다.
+    1-2. print(... f"{len(diff.splitlines())}줄",..)
+        => Git diff 문자열이 총 몇 줄로 구성되어 있는지 계산하고, 그 결과를 문자열로 만드는 코드입니다.
+        => splitlines는 문자열을 줄바꿈 기준으로 분석하여 리스트를 반환하는 문자열 메서드입니다.
+    1-3. if args.safe_mode:
+        => 명령어에서 --safe_mode가 존재한다면 "[INFO] 안전 모드 활성화", 출력합니다.
+    1-4. diff = apply_safe_mode(diff)
+
+
+2. main 함수_6 / apply_safe_mode(diff)
+    2-1. AI API에 너무 많은 코드가 전송되는 것을 방지하기 위해 만든 안전 모드 기능입니다.
+    2-2. diff 문자열을 받습니다.
+    2-3. lines = diff.splitlines()
+        => 문자열을 개행 문자를 기준으로 리스트로 만듭니다.
+    2-4. if len(lines) > SAFE_MODE_MAX_LINES:
+        => SAFE_MODE_MAX_LINES를 넘는지 검사합니다.
+        => 넘는다면 리스트 슬라이싱을 통해 200만 추출합니다.
+        => 그렇지 않으면 원본을 가져갑니다.
+    2-5. return diff
+        => 안전 모드가 걸린 diff 문자열을 반환합니다.
+
