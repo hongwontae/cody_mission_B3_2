@@ -1,0 +1,18 @@
+1. python -m mission_code.main --help
+    => CLI 명령어 확인
+
+
+2. python -m mission_code.test_validation
+    => 출력 형식 검증 테스트
+
+
+3. python -m mission_code.test_exceptions
+    => 예외 처리 검증 테스트
+
+
+4. 	python -m mission_code.main commit
+    => 커밋 메시지 생성
+
+
+5. 	python -m mission_code.main pr --base main
+    => PR 설명 생성

@@ -63,5 +63,13 @@
         => 해당 셸 프로세스가 종료되었기 때문입니다.
     8-2. 매번 설정하기 싫다면 macOS의 zsh 환경에서는 ~/.zshrc 같은 셸 설정 파일에 export 명령을 작성하는 방법도 존재합니다.
 
+
+9. window 환경 변수 설정
+    9-1. 임시 환경변수 설정 (설정, 확인, 삭제)
+        => $env:OPENAI_API_KEY = "발급받은_API_KEY"
+        => echo $env:OPENAI_API_KEY
+        => Remove-Item Env:OPENAI_API_KEY
+    9-2. 영구 환경변수 설정
+        => setx OPENAI_API_KEY "발급받은_API_KEY"
     
         
