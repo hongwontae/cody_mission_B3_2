@@ -1,0 +1,41 @@
+1. except FileNotFoundError:
+    => 파이썬이 특정 파일이나 실행 프로그램을 찾지 못했을 때 발생하는 예외입니다.
+    => git이 설치되지 않았거나 git 설치되어 있지만 PATH 환경변수에 등록되지 않은 경우입니다.
+
+
+2. except subprocess.TimeoutExpired : 
+    => subprocess.run()에서 timeout 10를 설정
+    => Git 명령이 제한 시간 안에 종료되지 않으면 subprocess.TimeoutExpired 예외가 발생합니다.
+
+
+3. except subprocess.CalledProcessError :
+    => 프로세스의 정상 종료 코드는 0 / 그렇지 않으면 0이 아닌 수
+    => git -> fatal: not a git repository (or any of the parent directories): .git
+    => 이 떄 git은 0이 아닌 수를 반환합니다.
+    => check = True는 외부 프로그램의 종료 코드가 0이 아니면 CalledProcessError 예외를 시킵니다.
+
+
+4. except requests.exceptions.Timeout :
+    => AI API 연결 또는 수신과정에서 timeout에 기재된 시간이 지나면 발생하는 예외입니다.
+
+
+5. except requests.exceptions.HTTPError as e:
+    => response.raise_for_status()
+    => 위의 코드가 발생시킨 예외를 받는 코드입니다.
+    => status는 HTTP 상태 코드입니다.
+
+
+6. except requests.exceptions.RequestException as e:
+    => HTTPError, Timeout, ConnectionError 등은 RequestException을 상속하는 예외 클래스들입니다.
+    => 구체적인 자식 예외 클래스를 먼저 처리하고, 포괄적인 부모 예외 클래스를 나중에 처리하는 방식입니다.
+
+
+7. KeyError, IndexError, TypeError, ValueError
+    => KeyError : 딕셔너리에 존재하지 않는 키로 접근할 때 발생합니다.
+    => IndexError : 리스트 등의 자료구조에서 존재하지 않는 인덱스에 접근할 때 발생합니다.
+    => TypeError : 지원하지 않는 자료형으로 특정 연산을 수행할 때 발생합니다.
+    => ValueError : 자료형은 적절하지만 값이 올바르지 않을 때 발생하는 예외입니다.
+
+
+8. 예외 발생 후 return 1
+    => 비정상 프로그램 값

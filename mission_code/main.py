@@ -167,6 +167,41 @@ def get_git_status():
 
     return result.stdout
 
+
+# 튜플 언패킹을 통해 반복문을 돕니다.
+# re.sub -> 문자열 전체에서 일치하는 모든 부분을 치환합니다.
+def mask_sensitive_data(diff):
+    patterns = [
+        # Google / Gemini API Key
+        (
+            r"AIza[0-9A-Za-z_-]{35}",
+            "[MASKED_GOOGLE_API_KEY]"
+        ),
+
+        # OpenAI API Key
+        (
+            r"sk-[A-Za-z0-9_-]{20,}",
+            "[MASKED_OPENAI_API_KEY]"
+        ),
+
+        # 이메일
+        (
+            r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
+            "[MASKED_EMAIL]"
+        ),
+
+        # API Key, 비밀번호, 토큰 등의 문자열 대입
+        (
+            r"""(?i)(\b(?:api_key|apikey|password|passwd|token|secret|G_OPEN_API_KEY)\b\s*[:=]\s*)(["'])([^"'\r\n]+)\2""",
+            r"\1\2[MASKED]\2"
+        )
+    ]
+
+    for pattern, replacement in patterns:
+        diff = re.sub(pattern, replacement, diff)
+
+    return diff
+
 # 해석 완료
 # mode는 commit or pr
 # base는 branch, default는 main
@@ -294,7 +329,7 @@ def call_ai(
 
     return text, usage
 
-
+# 해석 완료
 def validate_output(mode, text):
     if mode == "commit":
         pattern = (
@@ -384,7 +419,7 @@ def validate_output(mode, text):
                     f"{section} 섹션에 불릿이 없습니다."
                 )
 
-
+# 해석 완료
 def print_output(mode, text):
     if mode == "commit":
         print("\n--- Commit Message ---")
@@ -454,6 +489,16 @@ def main():
             f"{len(diff.splitlines())}줄",
             file=sys.stderr
         )
+
+        masked_diff = mask_sensitive_data(diff)
+
+        if masked_diff != diff:
+            print(
+                "[INFO] 민감정보 마스킹 완료",
+                file=sys.stderr
+            )
+
+        diff = masked_diff
 
         if args.safe_mode:
             print(
