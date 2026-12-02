@@ -10,6 +10,45 @@
         => git status : 작업 공간을 확인 시켜줍니다.
         => git switch -c demo/evaluation : 시연 전용 브랜치 생성합니다.
         => python mission_code/main.py commit : status가 깨끗할 떄 AI_API 실행 x 보여주기
+    
+    1-5. 커밋 메시지 자동 생성 시연
+        => student.cpp 수정합니다.
+        => git status --short && git diff : 변경 사항을 확인 시켜줍니다.
+        => git add mission_code/student.cpp : 스테이징 영역에 추가합니다.
+        => git diff --cached : 스테이징과 commit 최근 상태 비교
+        => python mission_code/main.py commit : 커밋 메시지 생성합니다.
+    
+    1-6. Pull Request 자동 생성 시연
+        => 실제 커밋 생성 / 앞에서 생성된 커밋 메시지를 검토한 후 직접 적용합니다.
+        => git commit -m "feat.."
+        => git branch 
+        => git log --oneline -3
+        => git diff main...HEAD : 브랜치 변경 사항을 확인합니다.
+        => python mission_code/main.py pr --base main : pr 초안을 생성합니다.
+    
+    1-7. CLI 파라미터 변경 시연
+        => python mission_code/main.py pr --base main --model gemini-3.1-flash-lite --temperature 0.5 --max-tokens 4096
+        => 모델, temperature, Max Token을 변경을 보여줍니다.
+        => python mission_code/main.py pr --temperature 3.0 (잘못된 temperature 확인 -> fail)
+        => python mission_code/main.py pr --max-tokens -100 (잘못된 token -> fail)
+    
+    1-8. python mission_code/test_masking.py
+        => 마스킹 시연입니다.
+    
+    1-9. 안전 모드 시연
+        => 200줄 이상의 변경 사항 생성
+        => python -c "from pathlib import Path; Path('mission_code/demo_large.txt').write_text('\n'.join('test line ' + str(i) for i in range(300)), encoding='utf-8')"
+        => 위의 명령어는 300줄 짜리 테스트 파일이 생성됩니다.
+        => git add mission_code/demo_large.txt
+        => python mission_code/main.py commit --safe-mode
+        => 안전 모드를 통해 200줄 제한 성공
+    
+    1-10. 시연 환경 정리
+        => git restore --staged mission_code/demo_large.txt
+        => git status --short
+        => Remove-Item mission_code/demo_large.txt
+        => git switch main
+        => git branch -D demo/evaluation
 
 
 2. macos 시연
@@ -19,3 +58,8 @@
         => python -c "import os; print(bool(os.getenv('G_OPEN_API_KEY')))"
     2-3. 도움말 출력
         => python mission_code/main.py --help
+    
+    2-4. 변경 사항이 없을 경우 테스트
+        => git status : 작업 공간을 확인 시켜줍니다.
+        => git switch -c demo/evaluation : 시연 전용 브랜치 생성합니다.
+        => python mission_code/main.py commit : status가 깨끗할 떄 AI_API 실행 x 보여주기
