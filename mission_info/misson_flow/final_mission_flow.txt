@@ -82,7 +82,7 @@
         => python mission_code/main.py pr --base main : PR 초안을 생성합니다.
 
     2-7. CLI 파라미터 변경 시연
-        => python mission_code/main.py pr --base main --model gemini-3.1-flash --temperature 0.5 --max-tokens 4096
+        => python mission_code/main.py pr --base main --model gemini-3.5-flash-lite --temperature 0.5 --max-tokens 4096
         => 모델 지정 및 Temperature, Max Tokens 변경을 보여줍니다.
         => python mission_code/main.py pr --temperature 3.0
         => 잘못된 Temperature 입력에 대한 오류 처리를 확인합니다.
