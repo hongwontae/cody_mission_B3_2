@@ -52,6 +52,9 @@
 
 
 2. macOS 시연
+
+    ** source .venv/bin/activate **
+
     2-1. 환경 변수 설정
         => export G_OPEN_API_KEY="YOUR_API_KEY"
 
