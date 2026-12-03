@@ -26,6 +26,22 @@
         => 세 개의 점 ...은 이 명령어에서 두 브랜치의 공통 조상을 기준으로 비교하도록 하는 의미입니다.
         => main에서 독립적으로 추가된 변경 사항보다는 
             feature/login에서 수행한 작업을 중심으로 검토할 수 있습니다.
+    
+    3-4. git diff...(..)HEAD
+        => main 브랜치에서 feature 브랜치를 생성했다고 가정합니다.
+        => a -> b -> c -> d
+                e -> f
+        => b에서 feature 브랜치 생성
+        => main 브랜치는 c,d / feature 브랜치는 e,f 커밋 추가
+        => 현재 HEAD는 feature 브랜치의 f 커밋을 가리키고 있습니다.
+        => 이 상태에서 git diff..HEAD
+            -> main의 최신 커밋인 d와 현 브랜치의 f를 직접 비교합니다.
+            -> 내가 작업하지 않은 main 브랜치의 C, D 커밋에서 발생한 변경 사항도 비교 결과에 영향줍니다.
+            -> pr 설명을 생성할 떄는 불필요한 정보가 포함될 수 있습니다.
+        => 이 상태에서 git diff...HEAD
+            -> main과 HEAD의 공통 조상인 B를 찾고, B와 F를 비교합니다.
+            -> feature 브랜치에서 작업한 E, F 커밋의 누적 변경 사항을 확인할 수 있습니다.
+            -> 
 
 
 4. PR은 Github 저장소에서 Pull request 탭에서 New Pull Request를 선택합니다.

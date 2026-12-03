@@ -25,6 +25,7 @@
         => command = ["git", "diff", f"{base}...HEAD", "--"]
         => base는 브랜치 이름입니다. default는 main입니다.
         => 브랜치이름과 ... HEAD를 통해 pr문 분석 가능합니다.
+        => --는 main...HEAD가 파일 경로가 아니라 커밋을 지정하는 인자라는 것을 명확하게 표현하기 위해서입니다.
     
     2-6. result = subprocess.run()
         => git 실행

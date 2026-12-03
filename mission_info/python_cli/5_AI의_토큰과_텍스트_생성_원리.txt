@@ -24,7 +24,10 @@
 
 4. 입력 토큰과 출력 토큰
     4-1. input token : AI 모델에 입력하는 토큰
+        => MAX_DIFF_LENGTH, SAFE_MODE_MAX_LINES를 통해 제한합니다.
     4-2. output token : AI 모델이 생성하는 토큰
+        => --max-tokens 2048
+        => 이렇게 명령어 인자로 제한합니다.
     4-3. 대부분의 유료 텍스트 생성 API에서는 이러한 토큰 사용량을 기반으로 비용을 계산합니다.
 
 
